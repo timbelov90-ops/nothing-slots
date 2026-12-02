@@ -2,1584 +2,192 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#070707" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Nothing Slots" />
-<link rel="manifest" href="manifest.webmanifest" />
-<link rel="apple-touch-icon" href="icon-192.png" />
-<title>Nothing • Slots</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NOTHING SLOTS · APK + PC</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Playfair+Display:wght@700;800&display=swap');
 
   :root {
     --bg: #070707;
-    --card: #0e0e0e;
-    --line: #2b2b2b;
-    --dim: #6b6b6b;
+    --panel: #0f0f0f;
+    --line: #2a2a2a;
+    --dim: #777;
     --white: #f2f2f2;
     --red: #ff3b30;
+    --pink: #ff4f9a;
     --green: #b8ff5a;
+    --gold: #e7b24c;
   }
 
   * { box-sizing: border-box; }
-  html { height: 100%; margin: 0; }
+
+  html, body { min-height: 100%; margin: 0; }
 
   body {
     background: var(--bg);
     color: var(--white);
     font-family: 'Space Mono', ui-monospace, 'Courier New', monospace;
-    display: flex; align-items: center; align-items: safe center; justify-content: center;
-    min-height: 100%; min-height: 100dvh; margin: 0;
-    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
-             max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-    overflow-x: hidden;
+    display: flex; align-items: center; justify-content: center;
+    padding: 28px;
     background-image:
-      radial-gradient(circle at 50% 0%, rgba(255,59,48,0.05), transparent 55%),
-      linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
-    background-size: auto, 28px 28px, 28px 28px;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-text-size-adjust: 100%;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
+      radial-gradient(circle at 50% 0%, rgba(255,59,48,0.09), transparent 55%),
+      linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+    background-size: auto, 30px 30px, 30px 30px;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  .phone {
-    width: 430px; max-width: 100%; margin: auto;
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 40px; padding: 18px;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.04);
+  body.furry {
+    --bg: #fff5fa;
+    --panel: #fffafd;
+    --line: #f3c6dd;
+    --dim: #b07a96;
+    --white: #5a2b45;
+    --red: #ff4f9a;
+    --pink: #ff4f9a;
+    --green: #2e9c72;
+    --gold: #ff8fc1;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(255,111,174,0.25), transparent 55%),
+      radial-gradient(circle at 12% 80%, rgba(255,182,213,0.35), transparent 45%),
+      linear-gradient(rgba(255,111,174,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,111,174,0.06) 1px, transparent 1px);
   }
 
-  .status {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 10px; letter-spacing: 0.12em; color: var(--dim);
-    padding: 4px 6px 16px;
+  .card {
+    width: 780px; max-width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 34px 38px 26px;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.8);
+    position: relative;
+    overflow: hidden;
   }
-  .status .live { display: flex; align-items: center; gap: 7px; color: var(--white); }
+  body.furry .card {
+    box-shadow: 0 40px 120px rgba(255,79,154,0.25), inset 0 1px 0 #fff;
+  }
+
+  .top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; color: var(--dim); font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .brandline { display: flex; align-items: center; gap: 10px; }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red); }
 
-  .head { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 6px 14px; }
-  .brand { font-size: 11px; letter-spacing: 0.42em; color: var(--dim); text-transform: uppercase; }
-  .title { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; margin-top: 4px; }
-  .badge {
-    font-size: 9px; letter-spacing: 0.14em; color: var(--red);
-    border: 1px solid rgba(255,59,48,0.45); border-radius: 999px; padding: 5px 9px;
+  .theme {
+    border: 1px solid var(--line); background: transparent; color: var(--dim);
+    font-family: inherit; font-size: 9px; letter-spacing: 0.14em;
+    border-radius: 999px; padding: 7px 12px; cursor: pointer;
   }
+  .theme:hover { color: var(--white); border-color: var(--red); }
 
-  .screen {
-    position: relative; background: #000; border: 1px solid #222;
-    border-radius: 26px; overflow: hidden; aspect-ratio: 1.28 / 1;
+  .hero { text-align: center; padding: 24px 0 22px; }
+  .eyebrow { font-size: 10px; letter-spacing: 0.5em; color: var(--red); text-transform: uppercase; }
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(34px, 6vw, 64px);
+    letter-spacing: -0.035em;
+    margin: 10px 0 8px;
+    color: var(--white);
   }
-  canvas { display: block; width: 100%; height: 100%; }
-  .screen::after {
-    content: ''; position: absolute; inset: 0;
-    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px);
-    pointer-events: none;
-  }
-  .corner { position: absolute; font-size: 8px; letter-spacing: 0.18em; color: rgba(255,255,255,0.28); pointer-events: none; }
-  .corner.tl { top: 10px; left: 12px; }
-  .corner.tr { top: 10px; right: 12px; }
-  .corner.bl { bottom: 10px; left: 12px; }
-  .corner.br { bottom: 10px; right: 12px; }
+  h1 .accent { color: var(--red); }
+  .subtitle { font-size: 11px; color: var(--dim); letter-spacing: 0.06em; }
 
-  .overlay {
-    position: absolute; inset: 0; display: none;
-    flex-direction: column; align-items: center; justify-content: center;
-    background: rgba(0,0,0,0.88); z-index: 3; gap: 8px; cursor: pointer; text-align: center;
+  .download {
+    display: block; width: 100%;
+    padding: 18px 20px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f0c060, #e7b24c);
+    color: #1a1206;
+    border: 1px solid rgba(255, 224, 150, 0.6);
+    text-align: center; text-decoration: none;
+    font-weight: 700; font-size: 15px; letter-spacing: 0.1em;
+    box-shadow: 0 10px 30px rgba(231,178,76,0.18);
+    transition: transform 0.18s ease, filter 0.18s ease;
   }
-  .overlay.show { display: flex; }
-  .overlay .big { font-size: 22px; font-weight: 700; color: var(--red); letter-spacing: -0.03em; }
-  .overlay .sub { font-size: 9px; letter-spacing: 0.12em; color: var(--dim); line-height: 1.6; }
-  .overlay .cta { font-size: 10px; letter-spacing: 0.2em; color: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; margin-top: 6px; }
+  .download:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  body.furry .download { background: linear-gradient(135deg, #ff8fc1, #ff4f9a); color: #fff; border-color: #ffb3d3; }
 
-  .jackpot {
-    position: absolute; inset: 0; display: none;
-    flex-direction: column; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 50% 50%, rgba(45,4,4,0.97), rgba(0,0,0,0.985) 70%);
-    z-index: 5; cursor: pointer; text-align: center; padding: 16px; gap: 6px;
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .action {
+    display: block; text-align: center; text-decoration: none;
+    padding: 16px 18px; border-radius: 9px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.035);
+    color: var(--white); font-size: 12px; letter-spacing: 0.12em;
+    transition: 0.18s ease;
   }
-  .jackpot.show { display: flex; animation: jpIn 0.35s ease-out both; }
-  .jp-top { font-size: 11px; letter-spacing: 0.5em; color: var(--red); }
-  .jp-main {
-    font-size: min(9vw, 40px); font-weight: 700; line-height: 1.05; color: var(--red);
-    letter-spacing: -0.04em;
-    text-shadow: 3px 0 rgba(255,59,48,0.4), -3px 0 rgba(184,255,90,0.25), 0 0 30px rgba(255,59,48,0.5);
-    animation: jpGlitch 0.18s steps(2) infinite;
-  }
-  .jp-sub { font-size: 10px; letter-spacing: 0.18em; color: var(--white); }
-  .jp-cta { font-size: 9px; letter-spacing: 0.2em; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; margin-top: 8px; }
-  @keyframes jpIn { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }
-  @keyframes jpGlitch { 0% { transform: translate(0,0); } 50% { transform: translate(2px,-1px); } 100% { transform: translate(-2px,1px); } }
+  .action:hover { border-color: var(--red); color: var(--red); }
+  body.furry .action { background: #fff0f7; }
+  .wide { margin-top: 14px; display: block; }
 
-  .hud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 0 10px; }
-  .cell { background: #141414; border: 1px solid #262626; border-radius: 14px; padding: 10px 12px; }
-  .cell .k { font-size: 8px; letter-spacing: 0.16em; color: var(--dim); }
-  .cell .v { font-size: 15px; font-weight: 700; margin-top: 4px; }
-  .cell .v.green { color: var(--green); }
-  .cell .v.red { color: var(--red); }
+  .note {
+    margin-top: 22px; padding-top: 18px;
+    border-top: 1px dashed var(--line);
+    font-size: 10px; line-height: 1.8; color: var(--dim);
+  }
+  .note b { color: var(--white); font-weight: 400; }
+  .note code {
+    display: inline-block; margin-top: 4px; padding: 3px 6px;
+    border: 1px solid var(--line); border-radius: 4px;
+    color: var(--red); font-size: 9px; word-break: break-all;
+    background: rgba(255,255,255,0.03);
+  }
+  .version { position: absolute; top: 30px; right: 38px; font-size: 9px; letter-spacing: 0.16em; color: var(--gold); }
 
-  .row { display: flex; gap: 8px; padding-bottom: 10px; }
-  .seg { display: flex; flex: 1; background: #141414; border: 1px solid #262626; border-radius: 14px; padding: 4px; gap: 4px; }
-  button {
-    font-family: inherit; cursor: pointer; color: var(--dim);
-    background: transparent; border: 0; border-radius: 10px;
-    padding: 9px 0; min-height: 42px; font-size: 10px; letter-spacing: 0.12em;
-    flex: 1; transition: 0.18s ease; touch-action: manipulation;
+  @media (max-width: 560px) {
+    body { padding: 14px; }
+    .card { padding: 22px 18px 18px; border-radius: 16px; }
+    .version { position: static; display: block; text-align: right; margin-bottom: 10px; }
+    .grid2 { grid-template-columns: 1fr; }
+    .top { flex-wrap: wrap; }
+    h1 { font-size: 34px; }
   }
-  button:hover { color: var(--white); }
-  button.active { background: var(--white); color: #080808; font-weight: 700; }
-  button.active.red { background: var(--red); color: #fff; }
-  .ghost { background: #141414; border: 1px solid #262626; border-radius: 12px; font-size: 9px; padding: 9px 2px; letter-spacing: 0.06em; }
-  .ghost.on { color: var(--green); border-color: rgba(184,255,90,0.35); }
-  .ghost.off { color: var(--dim); }
-  .primary { background: var(--red); color: #fff; font-weight: 700; border-radius: 14px; padding: 14px; min-height: 48px; letter-spacing: 0.24em; }
-  .primary:hover { background: #ff544a; color: #fff; }
-  .primary:disabled { background: #2a1414; color: #7a4a48; cursor: default; }
-  .wide { width: 100%; flex: none; }
-
-  .legend { font-size: 9px; line-height: 1.7; color: var(--dim); padding: 4px 4px 0; letter-spacing: 0.04em; }
-  .legend b { color: var(--white); font-weight: 400; }
-  .legend .g { color: var(--green); }
-  .legend .r { color: var(--red); }
-  .hint { font-size: 9px; line-height: 1.6; color: #4f4f4f; padding: 8px 4px 0; letter-spacing: 0.04em; }
-
-  @media (max-width: 480px) {
-    .phone { width: 100%; border-radius: 26px; padding: 12px; box-shadow: 0 12px 40px rgba(0,0,0,0.7); }
-    .status { padding: 2px 4px 10px; font-size: 9px; }
-    .head { padding: 0 4px 10px; }
-    .brand { font-size: 9px; letter-spacing: 0.32em; }
-    .title { font-size: 18px; }
-    .badge { font-size: 8px; padding: 4px 7px; }
-    .screen { border-radius: 20px; aspect-ratio: 1.34 / 1; }
-    .corner { font-size: 7px; letter-spacing: 0.12em; }
-    .corner.tl { top: 8px; left: 9px; }
-    .corner.tr { top: 8px; right: 9px; }
-    .corner.bl { bottom: 8px; left: 9px; }
-    .corner.br { bottom: 8px; right: 9px; }
-    .hud { gap: 6px; padding: 8px 0; }
-    .cell { padding: 8px 9px; border-radius: 12px; }
-    .cell .k { font-size: 7px; letter-spacing: 0.1em; }
-    .cell .v { font-size: 14px; }
-    .row { gap: 6px; padding-bottom: 8px; }
-    .seg { border-radius: 12px; padding: 3px; gap: 3px; }
-    button { padding: 11px 0; font-size: 10px; }
-    .ghost { padding: 11px 2px; font-size: 8px; letter-spacing: 0; border-radius: 10px; }
-    .primary { padding: 15px; border-radius: 12px; min-height: 48px; }
-    .legend { font-size: 8px; line-height: 1.5; padding: 2px 2px 0; }
-    .hint { font-size: 8px; line-height: 1.4; padding: 6px 2px 0; }
-  }
-
-  @media (max-height: 720px) {
-    .hint { display: none; }
-    .legend { display: none; }
-    .screen { aspect-ratio: 1.5 / 1; }
-    .status { padding-bottom: 8px; }
-    .head { padding-bottom: 8px; }
-    .hud { padding: 6px 0; }
-    .row { padding-bottom: 6px; }
-    button { padding: 9px 0; min-height: 40px; }
-    .ghost { padding: 9px 2px; }
-    .primary { padding: 12px; min-height: 44px; }
-  }
-
-  @media (max-height: 620px) {
-    .screen { aspect-ratio: 1.8 / 1; }
-    .brand, .status { display: none; }
-    .head { padding-bottom: 6px; }
-    .cell { padding: 6px 8px; }
-  }
-
-  .mode-launcher { position: relative; display: flex; justify-content: center; padding: 2px 0 10px; }
-  .mode-icon {
-    width: 52px; height: 52px; min-height: 52px; flex: none; border-radius: 50%;
-    background: #141414; border: 1px solid #3a3a3a; color: var(--white);
-    font-size: 9px; letter-spacing: 0.12em; font-weight: 700; transition: 0.18s ease;
-  }
-  .mode-icon:hover { border-color: var(--red); color: var(--red); }
-  .radial { position: absolute; left: 50%; top: 26px; width: 0; height: 0; z-index: 30; display: none; }
-  .radial.open { display: block; }
-  .radial-hub {
-    position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px;
-    border-radius: 50%; background: #0a0a0a; border: 1px solid var(--line);
-    color: var(--dim); font-size: 8px; letter-spacing: 0.12em;
-    display: flex; align-items: center; justify-content: center; pointer-events: none;
-  }
-  .radial-item {
-    position: absolute; left: 0; top: 0; width: 72px; height: 72px; margin: -36px; flex: none;
-    border-radius: 50%; background: rgba(14,14,14,0.97); border: 1px solid #333;
-    color: var(--dim); font-size: 9px; letter-spacing: 0.04em;
-    transform: rotate(var(--a)) translateY(-118px) rotate(calc(-1 * var(--a)));
-    box-shadow: 0 8px 24px rgba(0,0,0,0.85); transition: 0.18s ease;
-  }
-  .radial-item:hover, .radial-item.active { background: #191919; color: var(--white); border-color: var(--red); box-shadow: 0 0 18px rgba(255,59,48,0.45); }
-  .radial-item span { display: block; }
-  .radial-backdrop {
-    position: fixed; inset: 0; z-index: 25; background: rgba(0,0,0,0.72);
-    opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
-  }
-  .radial-backdrop.show { opacity: 1; pointer-events: auto; }
-  .radial-waves { position: absolute; left: 0; top: 0; width: 0; height: 0; }
-  .radial-wave {
-    position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%;
-    background: #fff; box-shadow: 0 0 9px rgba(255,255,255,0.85); opacity: 0;
-    transform: rotate(var(--a)) translateY(-8px) rotate(calc(-1 * var(--a)));
-  }
-  .radial-wave.red { background: #ff3b30; box-shadow: 0 0 10px rgba(255,59,48,0.9); }
-  .radial.open .radial-wave { animation: waveWhite 2.0s linear infinite; animation-delay: var(--d); }
-  .radial.open .radial-wave.red { animation: waveRed 2.0s linear infinite; animation-delay: var(--d); }
-  .radial.open .radial-item { animation: itemFly 0.5s cubic-bezier(0.2,1.35,0.4,1) both; animation-delay: calc(var(--i) * 0.11s); }
-  .radial.open .radial-item span { animation: itemPop 0.42s cubic-bezier(0.2,1.4,0.4,1) both; animation-delay: calc(var(--i) * 0.11s); }
-  @keyframes waveWhite {
-    0% { opacity: 0; transform: rotate(var(--a)) translateY(-34px) translateX(-5px) rotate(calc(-1 * var(--a))); }
-    12% { opacity: 0.95; }
-    50% { opacity: 0.9; transform: rotate(var(--a)) translateY(-70px) translateX(6px) rotate(calc(-1 * var(--a))); }
-    88% { opacity: 0.8; }
-    100% { opacity: 0; transform: rotate(var(--a)) translateY(-118px) translateX(-4px) rotate(calc(-1 * var(--a))); }
-  }
-  @keyframes waveRed {
-    0% { opacity: 0; transform: rotate(var(--a)) translateY(-34px) translateX(5px) rotate(calc(-1 * var(--a))); }
-    12% { opacity: 0.9; }
-    50% { opacity: 0.85; transform: rotate(var(--a)) translateY(-70px) translateX(-6px) rotate(calc(-1 * var(--a))); }
-    88% { opacity: 0.75; }
-    100% { opacity: 0; transform: rotate(var(--a)) translateY(-118px) translateX(4px) rotate(calc(-1 * var(--a))); }
-  }
-  @keyframes itemFly {
-    0% { opacity: 0; transform: rotate(var(--a)) translateY(0) rotate(calc(-1 * var(--a))) scale(0.3); }
-    100% { opacity: 1; transform: rotate(var(--a)) translateY(-118px) rotate(calc(-1 * var(--a))) scale(1); }
-  }
-  @keyframes itemPop { from { transform: scale(0.4); } to { transform: scale(1); } }
-
-  .dev-toggle {
-    position: fixed; left: 10px; top: 10px; z-index: 100;
-    background: #0d1a0d; border: 1px solid rgba(184,255,90,0.5); color: var(--green);
-    border-radius: 10px; padding: 9px 13px; font-size: 11px; cursor: pointer;
-  }
-  .dev-panel {
-    position: fixed; left: 10px; top: 54px; width: min(330px, calc(100vw - 20px)); z-index: 99;
-    max-height: calc(100dvh - 66px); overflow-y: auto;
-    background: rgba(8,14,8,0.97); border: 1px solid rgba(184,255,90,0.45);
-    border-radius: 14px; padding: 14px; color: var(--white);
-    font-size: 11px; letter-spacing: 0.03em; box-shadow: 0 14px 40px rgba(0,0,0,0.9);
-  }
-  .dev-panel h4 { margin: 0 0 11px; font-size: 11px; letter-spacing: 0.2em; color: var(--green); }
-  .dev-row { display: flex; gap: 8px; align-items: center; margin-bottom: 9px; }
-  .dev-row label { flex: 0 0 90px; color: var(--dim); font-size: 11px; }
-  .dev-row input[type=range] { flex: 1; accent-color: var(--green); min-width: 0; height: 22px; }
-  .dev-row input[type=number] { width: 76px; min-height: 30px; background: #111; border: 1px solid #333; color: var(--white); font-family: inherit; font-size: 11px; padding: 4px 6px; border-radius: 7px; }
-  .dev-row button { min-height: 30px; font-size: 11px; border-radius: 7px; }
-  .dev-row span { width: 26px; text-align: right; color: var(--green); font-size: 11px; }
-  .dev-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .dev-btns button {
-    flex: 1 0 43%; min-height: 34px; padding: 6px 3px; font-size: 10px; letter-spacing: 0;
-    background: #141414; border: 1px solid #333; border-radius: 9px; color: var(--dim);
-  }
-  .dev-btns button:hover { color: var(--green); border-color: var(--green); }
-  .dev-btns button.on { color: var(--green); border-color: var(--green); background: #142014; }
-  .dev-stat { font-size: 10px; line-height: 1.6; color: var(--dim); margin-top: 9px; border-top: 1px solid #222; padding-top: 8px; }
-  .dev-sec { margin: 11px 0 7px; font-size: 10px; letter-spacing: 0.16em; color: var(--green); border-top: 1px solid #222; padding-top: 8px; }
-  .dev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .dev-grid label { display: flex; align-items: center; gap: 3px; color: var(--white); font-size: 11px; }
-  .dev-grid input { flex: 1; min-width: 0; width: 100%; min-height: 30px; background: #111; border: 1px solid #333; color: var(--white); font-family: inherit; font-size: 11px; padding: 4px 6px; border-radius: 7px; }
-  .dev-grid em { font-style: normal; color: var(--dim); font-size: 10px; }
-  .dev-wide { width: 100%; margin-top: 7px; min-height: 34px; font-size: 10px; letter-spacing: 0; background: #142014; border: 1px solid #2d4a2d; color: var(--green); border-radius: 9px; cursor: pointer; }
 </style>
 </head>
 <body>
-  <div class="phone">
-    <div class="status">
-      <span id="modeStatus">SLOT / 03</span>
-      <span class="live"><span class="dot"></span> <span id="clock">00:00</span></span>
+  <main class="card">
+    <div class="version">v1.0</div>
+
+    <div class="top">
+      <div class="brandline"><span class="dot"></span> NOTHING / FURRY · SLOTS</div>
+      <button class="theme" id="themeBtn">STYLE: FURRY</button>
     </div>
 
-    <div class="head">
-      <div>
-        <div class="brand">nothing</div>
-        <div class="title" id="title">Slots</div>
-      </div>
-      <div class="badge" id="badge">3×3 / LINES 3</div>
+    <div class="hero">
+      <div class="eyebrow">Nothing Slots</div>
+      <h1>СЛОТЫ<br><span class="accent">+ РУЛЕТКА + STONKS</span></h1>
+      <div class="subtitle">Слоты, рулетка и акции. Nothing + FURRY. PC + Android.</div>
     </div>
 
-    <div class="screen" id="screen">
-      <canvas id="reels"></canvas>
-      <span class="corner tl" id="cornerTL">REELS / ACTIVE</span>
-      <span class="corner tr" id="phaseLabel">READY</span>
-      <span class="corner bl" id="spinLabel">SPIN 000</span>
-      <span class="corner br" id="betLabel">BET 010</span>
-      <div class="overlay" id="overlay">
-        <div class="big" id="overBig">БАЛАНС НА НУЛЕ</div>
-        <div class="sub" id="overSub">Крутить больше не на что</div>
-        <div class="cta">TAP TO RESET</div>
-      </div>
-      <div class="jackpot" id="jackpot">
-        <div class="jp-top">JACKPOT</div>
-        <div class="jp-main">ХУЙ ТЕ В РОТ</div>
-        <div class="jp-sub" id="jpSub">777 · +0</div>
-        <div class="jp-cta">TAP TO CONTINUE</div>
-      </div>
+    <a class="download" href="NothingSlots.apk" download>⬇ СКАЧАТЬ APK — v1.0</a>
+
+    <div class="grid2">
+      <a class="action" href="nothing-slots.html">▶ Играть на ПК</a>
+      <a class="action" href="nothing-slots.html" target="_blank" rel="noopener">▣ ПК · Экран 2</a>
     </div>
 
-    <div class="hud">
-      <div class="cell">
-        <div class="k" id="balKey">BALANCE</div>
-        <div class="v green" id="balance">1000</div>
-      </div>
-      <div class="cell">
-        <div class="k" id="betKey">BET</div>
-        <div class="v" id="bet">10</div>
-      </div>
-      <div class="cell">
-        <div class="k" id="winKey">LAST WIN</div>
-        <div class="v red" id="lastWin">000</div>
-      </div>
-    </div>
+    <a class="action wide" href="update.json">⇩ Файл автообновления (update.json)</a>
 
-    <div class="radial-backdrop" id="radialBackdrop"></div>
-    <div class="mode-launcher" id="modeLauncher">
-      <button class="mode-icon" id="modeIcon" aria-label="Смена режима">MODE</button>
-      <div class="radial" id="radial">
-        <div class="radial-hub">MODE</div>
-        <div class="radial-waves" id="radialWaves"></div>
-        <button class="radial-item active" data-m="slots" style="--a:0deg;--i:0"><span>SLOTS</span></button>
-        <button class="radial-item" data-m="roulette" style="--a:120deg;--i:1"><span>ROULETTE</span></button>
-        <button class="radial-item" data-m="stocks" style="--a:240deg;--i:2"><span>STONKS</span></button>
-      </div>
+    <div class="note">
+      <b>Другу:</b> скачай APK и установи. Автообновление уже настроено на этот репозиторий.<br>
+      Если приложение старое — открой «Настройки» → «Ссылка обновлений» и вставь:<br>
+      <code>https://raw.githubusercontent.com/timbelov90-ops/nothing-slots/main/update.json</code>
     </div>
-    <div class="row" id="betTypesRow" style="display:none">
-      <div class="seg" id="betTypes">
-        <button data-t="red" class="active red">RED</button>
-        <button data-t="black">BLACK</button>
-      </div>
-    </div>
-    <div class="row" id="tradeRow" style="display:none">
-      <div class="seg" id="dealBtns">
-        <button data-deal="up" class="active red">↑ ВВЕРХ</button>
-        <button data-deal="down">↓ ВНИЗ</button>
-        <button data-deal="sell">SELL</button>
-      </div>
-    </div>
-    <div class="row">
-      <div class="seg" id="bets">
-        <button data-b="100" class="active red">100</button>
-        <button data-b="250">250</button>
-        <button data-b="500">500</button>
-      </div>
-    </div>
-    <button class="primary wide" id="spinBtn">✦ &nbsp; SPIN &nbsp; ✦</button>
-    <div class="row" style="padding-top:10px">
-      <button class="ghost off" id="autoBtn">AUTO</button>
-      <button class="ghost off" id="soundBtn">SOUND</button>
-      <button class="ghost on" id="matBtn">MAT: ON</button>
-      <button class="ghost" id="styleBtn">STYLE: FURRY</button>
-      <button class="ghost" id="resetBtn">RESET</button>
-    </div>
-
-    <div class="legend" id="legend">
-      <b>7</b> <span class="r">×50</span> · <b>★</b> ×30 · <b>◆</b> <span class="g">×20</span> · <b>●</b> ×12 · <b>▲</b> ×8 · <b>≡</b> ×5 &nbsp;|&nbsp; 3×★ = <span class="g">FREE SPINS</span>
-    </div>
-  </div>
-
-  
-  </div>
+  </main>
 
 <script>
 (() => {
-  const canvas = document.getElementById('reels');
-  const ctx = canvas.getContext('2d');
-  const screenEl = document.getElementById('screen');
-  const balanceEl = document.getElementById('balance');
-  const betEl = document.getElementById('bet');
-  const lastWinEl = document.getElementById('lastWin');
-  const phaseLabel = document.getElementById('phaseLabel');
-  const spinLabel = document.getElementById('spinLabel');
-  const betLabel = document.getElementById('betLabel');
-  const overlay = document.getElementById('overlay');
-  const overSub = document.getElementById('overSub');
-  const jackpotEl = document.getElementById('jackpot');
-  const jpSub = document.getElementById('jpSub');
-  const spinBtn = document.getElementById('spinBtn');
-  const autoBtn = document.getElementById('autoBtn');
-  const soundBtn = document.getElementById('soundBtn');
-  const matBtn = document.getElementById('matBtn');
-  const resetBtn = document.getElementById('resetBtn');
-  const clock = document.getElementById('clock');
-  const modeIcon = document.getElementById('modeIcon');
-  const radial = document.getElementById('radial');
-  const radialBackdrop = document.getElementById('radialBackdrop');
-  const radialWaves = document.getElementById('radialWaves');
-  const titleEl = document.getElementById('title');
-  const badgeEl = document.getElementById('badge');
-  const cornerTL = document.getElementById('cornerTL');
-  const legendEl = document.getElementById('legend');
-  const betTypesRow = document.getElementById('betTypesRow');
-  const tradeRow = document.getElementById('tradeRow');
-  const balKey = document.getElementById('balKey');
-  const betKey = document.getElementById('betKey');
-  const winKey = document.getElementById('winKey');
-  const modeStatus = document.getElementById('modeStatus');
-
-  const SYMBOLS = [
-    { g: '7',  color: '255,59,48',  pay: 50, weight: 0.10 },
-    { g: '★', color: '242,242,242', pay: 30, weight: 0.09 },
-    { g: '◆', color: '184,255,90',  pay: 20, weight: 0.11 },
-    { g: '●', color: '242,242,242', pay: 12, weight: 0.15 },
-    { g: '▲', color: '145,145,145', pay:  8, weight: 0.23 },
-    { g: '≡', color: '145,145,145', pay:  5, weight: 0.32 }
-  ];
-  const LOSS_MAT = ['ПРОЕБАЛ', 'ХУЙНЯ', 'ОПЯТЬ МИМО', 'ЕНАФИГ ЗАШЛО', 'ЖОПА'];
-  const ZERO_INSULTS = [
-    'ПИЗДЕЦ', 'СУКА', 'ЁБАНЫЙ ЗЕРО', 'ХУЙ ТЕ В РОТ', 'ДОЕБАЛСЯ',
-    'ЖОПА МОЗГА', 'БЛЯТЬ, ЗЕРО', 'НАХУЙ ТАКОЕ СЧАСТЬЕ', 'ТЫ ЕБАНЫЙ ЛОХ', 'ПОЕБАЛ ВСЁ'
-  ];
-  const STRIP_LEN = 24;
-  const TAU = Math.PI * 2;
-  const ROULETTE_COUNT = 19;
-  const SEG = TAU / ROULETTE_COUNT;
-
-  let W = 0, H = 0, dpr = 1;
-  let audioCtx = null, spinToken = 0, lastFrame = performance.now();
-  let balance = 1000, bet = 100, lastWin = 0, spins = 0, freeSpins = 0;
-  let spinning = false, auto = false, soundOn = false, matOn = true;
-  let winLines = [], winFlash = 0, message = 'READY', forcedJackpot = false;
-  let strips = [], reels = [];
-  let mode = 'slots', betType = 'red';
-  let roulette = { angle: 0, mode: 'idle', t: 0, dur: 0, start: 0, target: 0, result: -1, willZero: false };
-  let stocks = { price: 100, refPrice: 100, history: [], deal: null, lastResult: 0, tick: 0, accum: 0, interval: 0.9 };
-  const DEAL_TICKS = 3;
-  let fear = 0, fearPoint = { x: 0, y: 0 }, zeroInsult = 'ЗЕРО';
-  let rouletteSpins = 0, forcedZero = false;
-  let devZeroOverride = null, devTenthOverride = 0.5;
-  let devForceNextZero = false, devForceNextJackpot = false, devForceNextWin = false;
-  let devWeights = null, devOutcomes = null;
-  let devStockVolatility = 3, devForceTrend = null;
-
-  function pickSymbol() {
-    const weights = devWeights || SYMBOLS.map(s => s.weight);
-    const sum = weights.reduce((a, b) => a + b, 0) || 1;
-    let r = Math.random(), acc = 0;
-    for (let i = 0; i < SYMBOLS.length; i++) {
-      acc += weights[i] / sum;
-      if (r <= acc) return i;
-    }
-    return SYMBOLS.length - 1;
-  }
-
-  function resetReels(keepOffsets) {
-    strips = [];
-    reels = [];
-    for (let c = 0; c < 3; c++) {
-      const strip = [];
-      for (let i = 0; i < STRIP_LEN; i++) strip.push(pickSymbol());
-      if (!strip.includes(0)) strip[Math.floor(Math.random() * STRIP_LEN)] = 0;
-      strips.push(strip);
-      reels.push({
-        offset: keepOffsets && reels[c] ? reels[c].offset : Math.floor(Math.random() * STRIP_LEN),
-        mode: 'idle', speed: 0, maxSpeed: 0, stopGlow: 0,
-        start: 0, target: 0, t: 0, dur: 0
-      });
-    }
-  }
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 500 ? 1.5 : 2);
-    const r = canvas.getBoundingClientRect();
-    W = r.width; H = r.height;
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  new ResizeObserver(resize).observe(canvas);
-  resize();
-
-  function buzz(pattern) {
-    if (!navigator.vibrate) return;
-    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
-    try { navigator.vibrate(pattern); } catch (e) {}
-  }
-
-  function beep(freq, dur, type, vol) {
-    if (!soundOn) return;
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.type = type || 'square'; o.frequency.value = freq;
-      g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(vol || 0.04, audioCtx.currentTime + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-      o.connect(g).connect(audioCtx.destination);
-      o.start(); o.stop(audioCtx.currentTime + dur + 0.02);
-    } catch (e) {}
-  }
-
-  function updateHud() {
-    if (mode === 'stocks') {
-      balKey.textContent = 'CASH';
-      betKey.textContent = 'PRICE';
-      winKey.textContent = 'P/L $';
-      balanceEl.textContent = String(Math.round(balance));
-      balanceEl.style.color = 'var(--green)';
-      betEl.textContent = stocks.price.toFixed(2);
-      betEl.style.color = 'var(--white)';
-      const pnl = stocks.deal ? stocks.deal.pnl : stocks.lastResult;
-      lastWinEl.textContent = (pnl >= 0 ? '+$' : '-$') + Math.abs(pnl).toFixed(2);
-      lastWinEl.style.color = pnl >= 0 ? 'var(--green)' : 'var(--red)';
-      spinLabel.textContent = 'TICK ' + String(stocks.tick).padStart(3, '0');
-      betLabel.textContent = 'STAKE ' + String(bet).padStart(3, '0') + (stocks.deal ? '/' + stocks.deal.dir.slice(0, 2).toUpperCase() : '');
-      phaseLabel.textContent = message;
-      return;
-    }
-    balKey.textContent = 'BALANCE';
-    betKey.textContent = 'BET';
-    winKey.textContent = 'LAST WIN';
-    balanceEl.textContent = String(balance).padStart(4, '0');
-    balanceEl.style.color = balance < bet ? 'var(--red)' : 'var(--green)';
-    betEl.textContent = String(bet).padStart(3, '0');
-    betEl.style.color = 'var(--white)';
-    lastWinEl.textContent = String(lastWin).padStart(3, '0');
-    spinLabel.textContent = 'SPIN ' + String(spins).padStart(3, '0');
-    const typeShort = { red: 'RED', black: 'BLK' };
-    betLabel.textContent = 'BET ' + String(bet).padStart(3, '0') + (mode === 'roulette' ? '/' + typeShort[betType] : '');
-    phaseLabel.textContent = message;
-  }
-
-  function symbolAt(col, row) {
-    const raw = Math.floor(reels[col].offset + row);
-    return strips[col][((raw % STRIP_LEN) + STRIP_LEN) % STRIP_LEN];
-  }
-
-  function stopReel(i, token) {
-    if (!spinning || token !== spinToken) return;
-    const r = reels[i];
-    r.mode = 'stopping';
-    r.start = r.offset;
-    if (forcedJackpot) {
-      const sevens = [];
-      for (let p = 0; p < STRIP_LEN; p++) if (strips[i][p] === 0) sevens.push(p);
-      const p = sevens[Math.floor(Math.random() * sevens.length)];
-      const base = (p - 1 + STRIP_LEN) % STRIP_LEN;
-      const k = Math.ceil((r.offset - base) / STRIP_LEN) + 2;
-      r.target = base + k * STRIP_LEN;
-    } else {
-      r.target = Math.ceil(r.offset) + 10 + Math.floor(Math.random() * STRIP_LEN);
-    }
-    r.t = 0;
-    r.dur = 0.52 + i * 0.06;
-  }
-
-  function predictsZero(target) {
-    const fa = target % TAU;
-    const fx = ((-fa % TAU) + TAU) % TAU;
-    return Math.floor(fx / SEG) % ROULETTE_COUNT === 0;
-  }
-
-  function targetForIndex(idx) {
-    const desiredX = (idx + 0.5) * SEG;
-    const desiredAngle = (TAU - desiredX) % TAU;
-    const m = ((roulette.angle % TAU) + TAU) % TAU;
-    const delta = (desiredAngle - m + TAU) % TAU;
-    return roulette.angle + 7 * TAU + delta;
-  }
-
-  function rouletteSpin() {
-    fear = 0;
-    const cost = bet;
-    if (balance < cost) {
-      auto = false;
-      autoBtn.classList.remove('on');
-      autoBtn.classList.add('off');
-      message = 'NO FUNDS';
-      updateHud();
-      overlay.classList.add('show');
-      overSub.textContent = 'Баланс ' + balance + ' · ставка ' + bet;
-      buzz([40, 40, 40]);
-      beep(90, 0.3, 'sawtooth', 0.06);
-      return;
-    }
-    balance -= cost;
-    spins++;
-    rouletteSpins++;
-    if (devOutcomes) {
-      const { red, black, zero } = devOutcomes;
-      const total = red + black + zero || 1;
-      const roll = Math.random() * total;
-      const type = devForceNextZero ? 'zero' : (roll < red ? 'red' : (roll < red + black ? 'black' : 'zero'));
-      devForceNextZero = false;
-      const pool = type === 'zero' ? [0]
-        : (type === 'red' ? [1, 3, 5, 7, 9, 11, 13, 15, 17] : [2, 4, 6, 8, 10, 12, 14, 16, 18]);
-      roulette.target = targetForIndex(pool[Math.floor(Math.random() * pool.length)]);
-      forcedZero = type === 'zero';
-    } else {
-      const zeroChance = devZeroOverride !== null ? devZeroOverride : 0.05 + ((bet - 100) / 400) * 0.2;
-      forcedZero = devForceNextZero || Math.random() < (rouletteSpins % 10 === 0 ? Math.min(0.9, zeroChance * devTenthOverride) : zeroChance);
-      devForceNextZero = false;
-      if (forcedZero) {
-        const m = ((roulette.angle % TAU) + TAU) % TAU;
-        const desiredAngle = (TAU - SEG / 2) % TAU;
-        roulette.target = roulette.angle + 7 * TAU + ((desiredAngle - m + TAU) % TAU);
-      } else {
-        do {
-          roulette.target = roulette.angle + 7 * TAU + Math.random() * TAU;
-        } while (predictsZero(roulette.target));
-      }
-    }
-    lastWin = 0;
-    winFlash = 0;
-    winLines = [];
-    spinning = true;
-    spinToken++;
-    message = forcedZero ? 'CURSED SPIN' : 'ROLLING';
-    roulette.mode = 'spinning';
-    roulette.t = 0;
-    roulette.dur = 4.2 + Math.random() * 0.8;
-    roulette.start = roulette.angle;
-    roulette.willZero = predictsZero(roulette.target);
-    roulette.result = -1;
-    spinBtn.disabled = true;
-    spinBtn.textContent = '✦   ROLLING   ✦';
-    buzz(12);
-    beep(180, 0.08, 'square', 0.03);
-    updateHud();
-  }
-
-  function rouletteResolve() {
-    spinning = false;
-    roulette.mode = 'idle';
-    roulette.angle = roulette.target % TAU;
-    const x = ((-roulette.angle % TAU) + TAU) % TAU;
-    const idx = Math.floor(x / SEG) % ROULETTE_COUNT;
-    roulette.result = idx;
-
-    const isZero = idx === 0;
-    const isRed = idx % 2 === 1;
-    const win = devForceNextWin ? true : (isZero ? false : (betType === 'red' ? isRed : !isRed));
-    devForceNextWin = false;
-
-    if (win) {
-      const total = bet * 2;
-      balance += total;
-      lastWin = total;
-      winFlash = 1.6;
-      message = 'WIN';
-      buzz([18, 45, 18]);
-      beep(880, 0.1, 'square', 0.05);
-      setTimeout(() => beep(1180, 0.12, 'square', 0.045), 110);
-    } else {
-      lastWin = 0;
-      message = isZero ? 'ЗЕРО, ЕБАТЬ' : (matOn ? LOSS_MAT[Math.floor(Math.random() * LOSS_MAT.length)] : 'NO WIN');
-      buzz(55);
-      beep(140, 0.12, 'sawtooth', 0.035);
-      if (isZero) {
-        const R = Math.min(W, H) * 0.37;
-        const mid = -Math.PI / 2 + roulette.angle + SEG / 2;
-        fearPoint = { x: W / 2 + Math.cos(mid) * R * 0.78, y: H / 2 + Math.sin(mid) * R * 0.78 };
-        zeroInsult = matOn ? ZERO_INSULTS[Math.floor(Math.random() * ZERO_INSULTS.length)] : 'ЗЕРО';
-        fear = 2.4;
-        buzz([80, 50, 140]);
-        beep(70, 0.6, 'sawtooth', 0.08);
-        setTimeout(() => beep(55, 0.7, 'sawtooth', 0.07), 220);
-        setTimeout(() => beep(42, 0.9, 'sawtooth', 0.06), 500);
-      }
-    }
-    spinBtn.disabled = false;
-    spinBtn.textContent = '✦   SPIN   ✦';
-    forcedZero = false;
-    updateHud();
-    if (auto) setTimeout(() => { if (!spinning && !overlay.classList.contains('show')) spin(); }, isZero ? 2600 : 1000);
-  }
-
-  function initStocks() {
-    stocks.price = 80 + Math.random() * 60;
-    stocks.history = [];
-    let p = stocks.price;
-    for (let i = 0; i < 60; i++) {
-      p *= 1 + ((Math.random() - 0.5) * 2.6) / 100;
-      p = Math.min(500, Math.max(50, p));
-      stocks.history.push(p);
-    }
-    stocks.price = stocks.history[stocks.history.length - 1];
-    stocks.refPrice = stocks.price;
-    stocks.deal = null;
-    stocks.lastResult = 0;
-    stocks.tick = 0;
-    stocks.accum = 0;
-  }
-
-  function settleDeal() {
-    const d = stocks.deal;
-    if (!d) { beep(120, 0.05, 'square', 0.02); return; }
-    balance += d.stake + d.pnl;
-    stocks.lastResult = d.pnl;
-    stocks.deal = null;
-    message = d.pnl >= 0 ? 'WIN' : 'LOSS';
-    buzz(d.pnl >= 0 ? [18, 45, 18] : 55);
-    beep(d.pnl >= 0 ? 880 : 140, 0.12, d.pnl >= 0 ? 'square' : 'sawtooth', 0.05);
-  }
-
-  function placeDeal(dir) {
-    if (spinning) return;
-    if (dir === 'sell') { settleDeal(); updateHud(); return; }
-    if (stocks.deal) { beep(120, 0.05, 'square', 0.02); return; }
-    if (balance < bet) {
-      auto = false;
-      autoBtn.classList.remove('on');
-      autoBtn.classList.add('off');
-      message = 'NO FUNDS';
-      overlay.classList.add('show');
-      overSub.textContent = 'Баланс ' + balance + ' · ставка ' + bet;
-      beep(90, 0.3, 'sawtooth', 0.06);
-      updateHud();
-      return;
-    }
-    balance -= bet;
-    stocks.refPrice = stocks.price;
-    stocks.deal = { dir, startPrice: stocks.price, stake: bet, ticks: 0, pnl: 0 };
-    stocks.lastResult = 0;
-    message = 'DEAL';
-    buzz(15);
-    beep(660, 0.06, 'square', 0.04);
-    updateHud();
-  }
-
-  function refreshDeal() {
-    if (!stocks.deal) return;
-    const d = stocks.deal;
-    const pct = (stocks.price - d.startPrice) / d.startPrice;
-    d.pnl = Math.max(-d.stake, d.stake * pct * (d.dir === 'up' ? 1 : -1));
-  }
-
-  function stockTick(auto) {
-    if (spinning) return;
-    let drift = (Math.random() - 0.5) * devStockVolatility + ((200 - stocks.price) / 200) * 0.8;
-    if (devForceTrend === 'up') drift = Math.abs(drift) + 0.8;
-    else if (devForceTrend === 'down') drift = -Math.abs(drift) - 0.8;
-    if (Math.random() < 0.06) drift += (Math.random() < 0.5 ? -1 : 1) * (6 + Math.random() * 12);
-    stocks.price = Math.min(500, Math.max(50, stocks.price * (1 + drift / 100)));
-    stocks.history.push(stocks.price);
-    if (stocks.history.length > 90) stocks.history.shift();
-    stocks.tick++;
-    if (!auto) beep(420, 0.03, 'square', 0.02);
-
-    if (stocks.deal) {
-      const d = stocks.deal;
-      const pct = (stocks.price - d.startPrice) / d.startPrice;
-      const sign = d.dir === 'up' ? 1 : -1;
-      d.pnl = Math.max(-d.stake, d.stake * pct * sign);
-      d.ticks++;
-      message = d.ticks >= DEAL_TICKS ? 'SELL?' : 'DEAL';
-    } else {
-      message = drift > 0.35 ? 'PUMP' : (drift < -0.35 ? 'DUMP' : 'TICK');
-    }
-    updateHud();
-  }
-
-  function spin() {
-    if (spinning) return;
-    if (overlay.classList.contains('show')) overlay.classList.remove('show');
-    jackpotEl.classList.remove('show');
-    if (mode === 'roulette') { rouletteSpin(); return; }
-    if (mode === 'stocks') return;
-    const cost = freeSpins > 0 ? 0 : bet;
-    if (balance < cost) {
-      auto = false;
-      autoBtn.classList.remove('on');
-      autoBtn.classList.add('off');
-      message = 'NO FUNDS';
-      updateHud();
-      overlay.classList.add('show');
-      overSub.textContent = 'Баланс ' + balance + ' · ставка ' + bet;
-      buzz([40, 40, 40]);
-      beep(90, 0.3, 'sawtooth', 0.06);
-      return;
-    }
-    balance -= cost;
-    if (freeSpins > 0) freeSpins--;
-    spins++;
-    forcedJackpot = devForceNextJackpot || ((spins % 20 === 0) && Math.random() < 0.23);
-    devForceNextJackpot = false;
-    winLines = [];
-    lastWin = 0;
-    winFlash = 0;
-    spinning = true;
-    const token = ++spinToken;
-    message = forcedJackpot ? 'LUCKY SPIN' : (freeSpins > 0 ? 'FREE SPIN' : 'SPIN');
-    reels.forEach((r, i) => {
-      r.mode = 'spinning';
-      r.speed = 0;
-      r.maxSpeed = 8 + i * 1.6 + Math.random() * 2;
-      r.stopGlow = 0;
-    });
-    [520, 790, 1060].forEach((delay, i) => setTimeout(() => stopReel(i, token), delay));
-    buzz(12);
-    beep(180, 0.08, 'square', 0.03);
-    spinBtn.disabled = true;
-    spinBtn.textContent = '✦   SPINNING   ✦';
-    updateHud();
-  }
-
-  function evaluate() {
-    const grid = [0, 1, 2].map(row => [0, 1, 2].map(col => symbolAt(col, row)));
-    const mult = bet / 10;
-    let total = 0;
-    winLines = [];
-    for (let row = 0; row < 3; row++) {
-      const s = grid[row][0];
-      if (s === grid[row][1] && s === grid[row][2]) {
-        total += SYMBOLS[s].pay * mult;
-        winLines.push(row);
-      }
-    }
-    let stars = 0;
-    for (let row = 0; row < 3; row++) for (let col = 0; col < 3; col++) if (grid[row][col] === 1) stars++;
-    let special = '';
-    if (stars >= 3) {
-      freeSpins += 3;
-      total += 25 * mult;
-      special = 'FREE SPINS x3';
-    }
-    if (devForceNextWin) {
-      total = Math.max(total, bet * 2);
-      devForceNextWin = false;
-    }
-    const jackpot = winLines.some(row => grid[row][0] === 0);
-    if (total > 0) {
-      balance += total;
-      lastWin = total;
-      winFlash = 1.6;
-      message = jackpot ? 'JACKPOT' : (special || (total >= bet * 10 ? 'BIG WIN' : 'WIN'));
-      buzz([18, 45, 18]);
-      beep(880, 0.1, 'square', 0.05);
-      setTimeout(() => beep(1180, 0.12, 'square', 0.045), 110);
-    } else {
-      lastWin = 0;
-      message = matOn ? LOSS_MAT[Math.floor(Math.random() * LOSS_MAT.length)] : 'NO WIN';
-      buzz(55);
-      beep(140, 0.12, 'sawtooth', 0.035);
-    }
-    if (jackpot) {
-      jpSub.textContent = '777 · +' + total;
-      jackpotEl.classList.add('show');
-      buzz([40, 60, 40, 60, 80]);
-      beep(660, 0.09, 'square', 0.05);
-      setTimeout(() => beep(880, 0.09, 'square', 0.05), 120);
-      setTimeout(() => beep(1180, 0.18, 'square', 0.05), 240);
-    }
-    forcedJackpot = false;
-    reels.forEach(r => { r.offset = r.offset % STRIP_LEN; });
-    spinBtn.disabled = false;
-    spinBtn.textContent = '✦   SPIN   ✦';
-    updateHud();
-    if (auto) setTimeout(() => { if (!spinning && overlay.classList.contains('show') === false) spin(); }, 1000);
-  }
-
-  function resetAll() {
-    spinToken++;
-    spinning = false;
-    balance = 1000; lastWin = 0; spins = 0; freeSpins = 0;
-    winLines = []; winFlash = 0; message = 'READY'; forcedJackpot = false;
-    roulette.angle = 0; roulette.mode = 'idle'; roulette.result = -1;
-    rouletteSpins = 0; forcedZero = false; fear = 0;
-    initStocks();
-    overlay.classList.remove('show');
-    jackpotEl.classList.remove('show');
-    spinBtn.disabled = false;
-    spinBtn.textContent = '✦   SPIN   ✦';
-    resetReels(false);
-    buzz(10);
-    beep(620, 0.08, 'square', 0.04);
-    updateHud();
-  }
-
-  function drawFrame() {
-    const gx = W * 0.075, gy = H * 0.13;
-    const rw = (W - gx * 2) / 3, rh = (H - gy * 2) / 3;
-    ctx.fillStyle = 'rgba(255,255,255,0.025)';
-    ctx.fillRect(gx - 6, gy - 8, rw * 3 + 12, rh * 3 + 16);
-    ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-    ctx.lineWidth = 1;
-    for (let c = 0; c < 3; c++) {
-      ctx.strokeRect(gx + c * rw + 2, gy + 2, rw - 4, rh * 3 - 4);
-      if (c < 2) {
-        ctx.beginPath();
-        ctx.moveTo(gx + (c + 1) * rw, gy);
-        ctx.lineTo(gx + (c + 1) * rw, gy + rh * 3);
-        ctx.stroke();
-      }
-    }
-    for (let row = 0; row < 3; row++) {
-      const y = gy + (row + 1) * rh;
-      ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx + rw * 3, y); ctx.stroke();
-    }
-    return { gx, gy, rw, rh };
-  }
-
-  function easeOutBack(t) {
-    const c1 = 1.15, c3 = c1 + 1;
-    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-  }
-
-  function easeInOutQuint(t) {
-    return t < 0.5 ? 16 * Math.pow(t, 5) : 1 - Math.pow(-2 * t + 2, 5) / 2;
-  }
-
-  function drawStocks() {
-    const gx = W * 0.08, gy = H * 0.11, gw = W * 0.84, gh = H * 0.64;
-    const hist = stocks.history;
-    const n = hist.length;
-    const min = Math.min(...hist);
-    const max = Math.max(...hist);
-    const range = Math.max(0.8, max - min);
-
-    ctx.save();
-    ctx.strokeStyle = 'rgba(255,255,255,0.07)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 4; i++) {
-      const y = gy + (gh / 4) * i;
-      ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx + gw, y); ctx.stroke();
-    }
-    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.stroke();
-
-    const xAt = i => gx + (i / Math.max(1, n - 1)) * gw;
-    const yAt = p => gy + gh - ((p - min) / range) * gh;
-
-    const rising = hist[n - 1] >= hist[0];
-    const pct = (stocks.price / stocks.refPrice - 1) * 100;
-    const line = stocks.deal
-      ? (pct >= 0 ? '184,255,90' : '255,59,48')
-      : '242,242,242';
-
-    ctx.beginPath();
-    hist.forEach((p, i) => {
-      const x = xAt(i), y = yAt(p);
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    });
-    ctx.strokeStyle = 'rgba(' + line + ',0.9)';
-    ctx.lineWidth = 2;
-    ctx.shadowBlur = 10;
-    ctx.shadowColor = 'rgba(' + line + ',0.6)';
-    ctx.stroke();
-
-    ctx.globalAlpha = 0.12;
-    ctx.lineTo(gx + gw, gy + gh);
-    ctx.lineTo(gx, gy + gh);
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(' + line + ',1)';
-    ctx.fill();
-    ctx.globalAlpha = 1;
-
-    if (stocks.deal) {
-      const ay = yAt(stocks.deal.startPrice);
-      ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = 'rgba(242,242,242,0.35)';
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(gx, ay); ctx.lineTo(gx + gw, ay); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = 'rgba(242,242,242,0.6)';
-      ctx.font = '8px "Space Mono", monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText('START $' + stocks.deal.startPrice.toFixed(2), gx + 4, ay - 5);
-    }
-
-    const cx = xAt(n - 1), cy = yAt(hist[n - 1]);
-    ctx.beginPath();
-    ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(' + line + ',1)';
-    ctx.shadowBlur = 14;
-    ctx.shadowColor = 'rgba(' + line + ',0.9)';
-    ctx.fill();
-
-    ctx.shadowBlur = 0;
-    const priceText = '$' + stocks.price.toFixed(2);
-    const pctText = (pct >= 0 ? '▲ +' : '▼ ') + Math.abs(pct).toFixed(1) + '%';
-    const pctColor = pct >= 0 ? '184,255,90' : '255,59,48';
-    const priceSize = Math.round(Math.min(W, H) * 0.075);
-    const pctSize = Math.round(Math.min(W, H) * 0.045);
-    const baseY = gy + gh + Math.round(Math.min(W, H) * 0.075 * 0.55) + 8;
-
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'left';
-    ctx.font = '700 ' + priceSize + 'px "Space Mono", monospace';
-    const priceW = ctx.measureText(priceText).width;
-    ctx.font = '700 ' + pctSize + 'px "Space Mono", monospace';
-    const pctW = ctx.measureText(pctText).width;
-    const gap = 10;
-    const startX = Math.max(gx, W / 2 - (priceW + gap + pctW) / 2);
-
-    ctx.font = '700 ' + priceSize + 'px "Space Mono", monospace';
-    ctx.fillStyle = 'rgba(242,242,242,0.95)';
-    ctx.fillText(priceText, startX, baseY);
-    ctx.font = '700 ' + pctSize + 'px "Space Mono", monospace';
-    ctx.fillStyle = 'rgba(' + pctColor + ',0.95)';
-    ctx.fillText(pctText, startX + priceW + gap, baseY);
-
-    ctx.textAlign = 'center';
-    ctx.font = '9px "Space Mono", monospace';
-    const shownPnl = stocks.deal ? stocks.deal.pnl : stocks.lastResult;
-    ctx.fillStyle = shownPnl >= 0 ? 'rgba(184,255,90,0.8)' : 'rgba(255,59,48,0.8)';
-    ctx.fillText('P/L ' + (shownPnl >= 0 ? '+$' : '-$') + Math.abs(shownPnl).toFixed(2), W / 2, baseY + 22);
-    ctx.textBaseline = 'alphabetic';
-    ctx.restore();
-    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  }
-
-  function drawWinFlash() {
-    if (winFlash <= 0) return;
-    const a = Math.max(0, Math.min(1, (1.6 - winFlash) / 0.18, winFlash / 0.6));
-    ctx.save();
-    ctx.globalAlpha = a;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = '700 ' + Math.round(Math.min(W, H) * 0.11) + 'px "Space Mono", monospace';
-    ctx.shadowBlur = 18; ctx.shadowColor = 'rgba(184,255,90,0.8)';
-    ctx.fillStyle = 'rgba(184,255,90,0.95)';
-    ctx.fillText('+' + lastWin, W / 2, H / 2);
-    ctx.font = '9px "Space Mono", monospace';
-    ctx.fillStyle = 'rgba(242,242,242,0.8)';
-    ctx.fillText(message, W / 2, H / 2 + Math.min(W, H) * 0.09);
-    ctx.restore();
-  }
-
-  function drawReels() {
-    const { gx, gy, rw, rh } = drawFrame();
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const font = '700 ' + Math.round(Math.min(rw, rh) * 0.5) + 'px "Space Mono", monospace';
-
-    for (let c = 0; c < 3; c++) {
-      const reel = reels[c];
-      const moving = reel.mode === 'spinning';
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(gx + c * rw + 2, gy + 2, rw - 4, rh * 3 - 4);
-      ctx.clip();
-
-      const frac = reel.offset - Math.floor(reel.offset);
-      const dir = Math.sign(reel.speed) || 1;
-      for (let row = -1; row <= 4; row++) {
-        const s = SYMBOLS[symbolAt(c, row)];
-        const x = gx + (c + 0.5) * rw;
-        const y = gy + (row + 0.5) * rh - frac * rh;
-        if (y < gy - rh || y > gy + rh * 4) continue;
-
-        ctx.font = font;
-        ctx.fillStyle = 'rgba(' + s.color + ',1)';
-        if (moving) {
-          ctx.globalAlpha = 0.14;
-          ctx.shadowBlur = 0;
-          ctx.fillText(s.g, x, y - dir * 9);
-          ctx.fillText(s.g, x, y + dir * 9);
-        }
-        ctx.globalAlpha = moving ? 0.72 : 1;
-        ctx.shadowBlur = moving ? 8 : 14;
-        ctx.shadowColor = 'rgba(' + s.color + ',0.65)';
-        ctx.fillText(s.g, x, y);
-      }
-      ctx.restore();
-
-      if (reel.stopGlow > 0) {
-        ctx.save();
-        ctx.globalAlpha = reel.stopGlow * 0.75;
-        ctx.strokeStyle = 'rgba(184,255,90,0.9)';
-        ctx.shadowBlur = 12; ctx.shadowColor = 'rgba(184,255,90,0.7)';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(gx + c * rw + 2, gy + 2, rw - 4, rh * 3 - 4);
-        ctx.restore();
-      }
-    }
-
-    if (winLines.length) {
-      const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 150);
-      winLines.forEach(row => {
-        const y = gy + (row + 0.5) * rh;
-        ctx.save();
-        ctx.globalAlpha = 0.45 + 0.5 * pulse;
-        ctx.strokeStyle = 'rgba(184,255,90,0.95)';
-        ctx.shadowBlur = 12; ctx.shadowColor = 'rgba(184,255,90,0.8)';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx + rw * 3, y); ctx.stroke();
-        ctx.restore();
-      });
-    }
-    drawWinFlash();
-    ctx.restore();
-    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  }
-
-  function drawRoulette() {
-    const cx = W / 2, cy = H / 2;
-    const R = Math.min(W, H) * 0.37;
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-
-    ctx.beginPath();
-    ctx.arc(cx, cy, R + 9, 0, TAU);
-    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    for (let i = 0; i < ROULETTE_COUNT; i++) {
-      const start = -Math.PI / 2 + roulette.angle + i * SEG;
-      const end = start + SEG;
-      const active = i !== 0 && (betType === 'red' ? i % 2 === 1 : i % 2 === 0);
-      const isRed = i % 2 === 1;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, R, start, end);
-      ctx.closePath();
-      ctx.fillStyle = i === 0 ? '#0f4d26' : (isRed ? '#861a14' : '#050505');
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(0,0,0,0.5)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      const mid = start + SEG / 2;
-      const tx = cx + Math.cos(mid) * R * 0.78;
-      const ty = cy + Math.sin(mid) * R * 0.78;
-      ctx.save();
-      ctx.translate(tx, ty);
-      ctx.rotate(mid + Math.PI / 2);
-      const zeroGlow = fear > 0 && i === 0;
-      ctx.fillStyle = active ? '#ffffff' : (zeroGlow ? '#b8ff5a' : 'rgba(255,255,255,0.35)');
-      if (active || zeroGlow) { ctx.shadowBlur = 8; ctx.shadowColor = 'rgba(255,255,255,0.8)'; }
-      ctx.font = '700 ' + Math.max(8, Math.round(R * 0.1)) + 'px "Space Mono", monospace';
-      ctx.fillText(String(i), 0, 0);
-      ctx.restore();
-    }
-
-    if (fear > 0 && roulette.result === 0) {
-      const start = -Math.PI / 2 + roulette.angle;
-      const p = fear / 2.4;
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, R, start, start + SEG);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(184,255,90,' + (0.18 * p) + ')';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(184,255,90,' + (0.9 * p) + ')';
-      ctx.lineWidth = 3;
-      ctx.shadowBlur = 22;
-      ctx.shadowColor = 'rgba(184,255,90,0.9)';
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    ctx.beginPath();
-    ctx.arc(cx, cy, R * 0.2, 0, TAU);
-    ctx.fillStyle = '#080808';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(255,59,48,0.55)';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(cx, cy, R * 0.075, 0, TAU);
-    ctx.fillStyle = '#ff3b30';
-    ctx.shadowBlur = 12;
-    ctx.shadowColor = 'rgba(255,59,48,0.8)';
-    ctx.fill();
-
-    ctx.shadowBlur = 0;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy - R * 0.98);
-    ctx.lineTo(cx - 10, cy - R * 1.16);
-    ctx.lineTo(cx + 10, cy - R * 1.16);
-    ctx.closePath();
-    ctx.fillStyle = '#ff3b30';
-    ctx.fill();
-
-    if (roulette.result >= 0 && winFlash <= 0) {
-      ctx.font = '9px "Space Mono", monospace';
-      ctx.fillStyle = 'rgba(242,242,242,0.55)';
-      ctx.fillText('ОСТАНОВИЛОСЬ: ' + roulette.result, cx, cy + R * 1.24);
-    }
-    ctx.restore();
-    drawWinFlash();
-    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  }
-
-  function drawFear() {
-    const p = fear / 2.4;
-    const now = performance.now();
-    ctx.save();
-
-    ctx.fillStyle = 'rgba(0,0,0,' + (0.55 * p) + ')';
-    ctx.fillRect(0, 0, W, H);
-
-    const vignette = ctx.createRadialGradient(
-      W / 2, H / 2, Math.min(W, H) * 0.08,
-      W / 2, H / 2, Math.max(W, H) * 0.7
-    );
-    vignette.addColorStop(0, 'rgba(0,0,0,0)');
-    vignette.addColorStop(0.45, 'rgba(0,0,0,' + (0.58 * p) + ')');
-    vignette.addColorStop(1, 'rgba(0,0,0,' + (1 * p) + ')');
-    ctx.fillStyle = vignette;
-    ctx.fillRect(0, 0, W, H);
-
-    ctx.globalAlpha = 0.13 * p * (0.5 + 0.5 * Math.sin(now / 55));
-    ctx.fillStyle = '#1a5a2a';
-    ctx.fillRect(0, 0, W, H);
-
-    const grains = Math.round(110 + 110 * p);
-    for (let i = 0; i < grains; i++) {
-      ctx.globalAlpha = (0.04 + Math.random() * 0.12) * p;
-      ctx.fillStyle = Math.random() < 0.55 ? '#ffffff' : (Math.random() < 0.5 ? '#b8ff5a' : '#ff3b30');
-      ctx.fillRect(Math.random() * W, Math.random() * H, 1 + Math.random() * 2, 1 + Math.random() * 2);
-    }
-
-    ctx.globalAlpha = 0.22 * p;
-    for (let i = 0; i < 7; i++) {
-      const y = Math.random() * H;
-      ctx.fillStyle = i % 2 ? 'rgba(255,59,48,0.45)' : 'rgba(184,255,90,0.4)';
-      ctx.fillRect((Math.random() - 0.5) * 20 * p, y, W, 2 + Math.random() * 6);
-    }
-
-    ctx.globalAlpha = Math.min(1, p * 1.9);
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const insult = zeroInsult;
-    const size = insult.length > 8 ? 0.07 : (insult.length > 5 ? 0.095 : 0.14);
-    ctx.font = '700 ' + Math.round(Math.min(W, H) * size) + 'px "Space Mono", monospace';
-    ctx.fillStyle = 'rgba(184,255,90,' + (0.65 + 0.35 * Math.sin(now / 52)) + ')';
-    ctx.shadowBlur = 24;
-    ctx.shadowColor = 'rgba(184,255,90,0.9)';
-    ctx.fillText(insult, W / 2 + (Math.random() - 0.5) * 9 * p, H / 2);
-    ctx.shadowBlur = 0;
-    ctx.font = '9px "Space Mono", monospace';
-    ctx.fillStyle = 'rgba(255,255,255,0.6)';
-    ctx.fillText('ТЫ ПРОЕБАЛ, СУКА', W / 2, H / 2 + Math.min(W, H) * 0.1);
-    ctx.fillStyle = 'rgba(255,59,48,' + (0.55 * p) + ')';
-    ctx.fillText('ЕБАТЬ, ЗЕРО', W / 2, H / 2 + Math.min(W, H) * 0.16);
-    ctx.restore();
-  }
-
-  function frame(now) {
-    requestAnimationFrame(frame);
-    const dt = Math.min(0.05, (now - lastFrame) / 1000);
-    lastFrame = now;
-
-    if (mode === 'stocks' && !overlay.classList.contains('show')) {
-      stocks.accum += dt;
-      if (stocks.accum >= stocks.interval) {
-        stocks.accum = 0;
-        stockTick(true);
-      }
-    }
-
-    ctx.fillStyle = '#000';
-    ctx.fillRect(0, 0, W, H);
-
-    if (spinning) {
-      if (mode === 'roulette') {
-        let rdt = dt;
-        if (roulette.willZero) {
-          const remaining = roulette.target - roulette.angle;
-          if (remaining > 0 && remaining < TAU * 1.2) {
-            const closeness = 1 - remaining / (TAU * 1.2);
-            rdt = dt * (1 - 0.75 * closeness);
-          }
-        }
-        roulette.t += rdt;
-        const p = Math.min(1, roulette.t / roulette.dur);
-        const e = easeInOutQuint(p);
-        roulette.angle = roulette.start + (roulette.target - roulette.start) * e;
-        if (p >= 1) rouletteResolve();
-      } else {
-        reels.forEach(r => {
-          if (r.mode === 'spinning') {
-            r.speed += (r.maxSpeed - r.speed) * Math.min(1, dt * 9);
-            r.offset += r.speed * dt;
-          } else if (r.mode === 'stopping') {
-            r.t += dt;
-            const p = Math.min(1, r.t / r.dur);
-            const e = easeOutBack(p);
-            r.offset = r.start + (r.target - r.start) * e;
-            if (p >= 1) {
-              r.offset = r.target;
-              r.mode = 'stopped';
-              r.stopGlow = 1;
-              buzz(8);
-              beep(320, 0.04, 'square', 0.025);
-            }
-          }
-        });
-        if (reels.every(r => r.mode === 'stopped')) {
-          spinning = false;
-          evaluate();
-        }
-      }
-    }
-    reels.forEach(r => {
-      if (r.stopGlow > 0) r.stopGlow = Math.max(0, r.stopGlow - dt * 2.2);
-    });
-    if (winFlash > 0) winFlash -= dt;
-    if (fear > 0) fear = Math.max(0, fear - dt);
-
-    if (mode === 'roulette') {
-      let approach = 0;
-      if (spinning && roulette.willZero) {
-        const remaining = roulette.target - roulette.angle;
-        if (remaining > 0 && remaining < TAU * 1.2) {
-          approach = Math.min(1, 1 - remaining / (TAU * 1.2));
-        }
-      }
-      const R = Math.min(W, H) * 0.37;
-      const focus = { x: W / 2, y: H / 2 - R * 0.98 };
-      ctx.save();
-      if (fear > 0) {
-        const shake = fear * 7;
-        ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
-      }
-      const zoom = fear > 0
-        ? 1 + 0.85 * Math.min(1, (2.4 - fear) / 0.7) * Math.min(1, fear / 0.6)
-        : 1 + 0.5 * approach;
-      const rot = fear > 0
-        ? 0.02 * Math.sin(performance.now() / 45) * (fear / 2.4)
-        : 0.035 * approach;
-      ctx.translate(focus.x, focus.y);
-      ctx.rotate(rot);
-      ctx.scale(zoom, zoom);
-      ctx.translate(-focus.x, -focus.y);
-      drawRoulette();
-      ctx.restore();
-      if (fear > 0) drawFear();
-    } else if (mode === 'stocks') {
-      drawStocks();
-    } else drawReels();
-  }
-
-  function setMode(next) {
-    if (spinning) { beep(200, 0.05, 'square', 0.02); return; }
-    mode = next;
-    radial.querySelectorAll('.radial-item').forEach(x => {
-      x.classList.toggle('active', x.dataset.m === mode);
-    });
-    const isRoulette = mode === 'roulette';
-    const isStocks = mode === 'stocks';
-    betTypesRow.style.display = isRoulette ? '' : 'none';
-    tradeRow.style.display = isStocks ? '' : 'none';
-    spinBtn.style.display = isStocks ? 'none' : '';
-    titleEl.textContent = isStocks ? 'Stonks' : (isRoulette ? 'Roulette' : 'Slots');
-    badgeEl.textContent = isStocks ? 'MARKET / LIVE' : (isRoulette ? '19 / RED·BLACK' : '3×3 / LINES 3');
-    modeStatus.textContent = isStocks ? 'STONKS / 03' : (isRoulette ? 'ROULETTE / 03' : 'SLOT / 03');
-    cornerTL.textContent = isStocks ? 'CHART / LIVE' : (isRoulette ? 'WHEEL / ACTIVE' : 'REELS / ACTIVE');
-    legendEl.innerHTML = isStocks
-      ? '<b>↑ ВВЕРХ / ↓ ВНИЗ</b> — ставка на направление &nbsp;|&nbsp; <span class="g">P/L от начала сделки</span>'
-      : (isRoulette
-        ? '<b>RED / BLACK</b> <span class="g">×2</span> &nbsp;|&nbsp; <span class="r">ZERO</span> проигрывает'
-        : '<b>7</b> <span class="r">×50</span> · <b>★</b> ×30 · <b>◆</b> <span class="g">×20</span> · <b>●</b> ×12 · <b>▲</b> ×8 · <b>≡</b> ×5 &nbsp;|&nbsp; 3×★ = <span class="g">FREE SPINS</span>');
-    spinBtn.textContent = isStocks ? '▶   NEXT TICK' : '✦   SPIN   ✦';
-    stocks.accum = 0;
-    message = 'READY';
-    winLines = [];
-    winFlash = 0;
-    fear = 0;
-    rouletteSpins = 0;
-    forcedZero = false;
-    roulette.result = -1;
-    roulette.angle = 0;
-    updateHud();
-    beep(520, 0.06, 'square', 0.03);
-  }
-
-  [0, 120, 240].forEach(a => {
-    for (let i = 0; i < 8; i++) {
-      const delay = -(i * 0.25) - 2.0;
-      const white = document.createElement('i');
-      white.className = 'radial-wave';
-      white.style.setProperty('--a', a + 'deg');
-      white.style.setProperty('--d', delay + 's');
-      radialWaves.appendChild(white);
-
-      const red = document.createElement('i');
-      red.className = 'radial-wave red';
-      red.style.setProperty('--a', a + 'deg');
-      red.style.setProperty('--d', (delay - 1.0) + 's');
-      radialWaves.appendChild(red);
-    }
+  const btn = document.getElementById('themeBtn');
+  let furry = false;
+  btn.addEventListener('click', () => {
+    furry = !furry;
+    document.body.classList.toggle('furry', furry);
+    btn.textContent = furry ? 'STYLE: NOTHING' : 'STYLE: FURRY';
   });
-
-  const MODES = ['slots', 'roulette', 'stocks'];
-  let radialTouchY = null;
-
-  function cycleMode(step) {
-    const i = MODES.indexOf(mode);
-    setMode(MODES[(i + step + MODES.length) % MODES.length]);
-  }
-
-  modeIcon.addEventListener('click', e => {
-    e.stopPropagation();
-    const opening = !radial.classList.contains('open');
-    radial.classList.toggle('open', opening);
-    radialBackdrop.classList.toggle('show', opening);
-    beep(520, 0.05, 'square', 0.03);
-  });
-  radial.querySelectorAll('.radial-item').forEach(b => b.addEventListener('click', e => {
-    e.stopPropagation();
-    setMode(b.dataset.m);
-    radial.classList.remove('open');
-    radialBackdrop.classList.remove('show');
-  }));
-  radialBackdrop.addEventListener('click', () => {
-    radial.classList.remove('open');
-    radialBackdrop.classList.remove('show');
-  });
-  radial.addEventListener('wheel', e => {
-    e.preventDefault();
-    cycleMode(e.deltaY > 0 ? 1 : -1);
-  }, { passive: false });
-  radial.addEventListener('touchstart', e => {
-    radialTouchY = e.touches[0].clientY;
-  }, { passive: true });
-  radial.addEventListener('touchend', e => {
-    if (radialTouchY === null) return;
-    const dy = e.changedTouches[0].clientY - radialTouchY;
-    radialTouchY = null;
-    if (Math.abs(dy) > 24) cycleMode(dy > 0 ? 1 : -1);
-  }, { passive: true });
-  document.addEventListener('click', e => {
-    if (!e.target.closest('#modeLauncher') && !e.target.closest('#radialBackdrop')) {
-      radial.classList.remove('open');
-      radialBackdrop.classList.remove('show');
-    }
-  });
-
-  document.querySelectorAll('#betTypes button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('#betTypes button').forEach(x => x.classList.remove('active', 'red'));
-    b.classList.add('active');
-    if (b.dataset.t === 'red') b.classList.add('red');
-    betType = b.dataset.t;
-    updateHud();
-    beep(500, 0.05, 'square', 0.03);
-  }));
-
-  document.querySelectorAll('#bets button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('#bets button').forEach(x => x.classList.remove('active', 'red'));
-    b.classList.add('active');
-    if (b.dataset.b === '10') b.classList.add('red');
-    bet = Number(b.dataset.b);
-    updateHud();
-    beep(500, 0.05, 'square', 0.03);
-  }));
-
-  spinBtn.addEventListener('click', () => {
-    if (mode === 'stocks') stockTick();
-    else spin();
-  });
-  document.querySelectorAll('#dealBtns button').forEach(b => b.addEventListener('click', () => {
-    placeDeal(b.dataset.deal);
-  }));
-  screenEl.addEventListener('contextmenu', e => e.preventDefault());
-  screenEl.addEventListener('click', () => { if (overlay.classList.contains('show')) resetAll(); });
-  jackpotEl.addEventListener('click', e => {
-    e.stopPropagation();
-    jackpotEl.classList.remove('show');
-    buzz(10);
-  });
-
-  autoBtn.addEventListener('click', () => {
-    auto = !auto;
-    autoBtn.classList.toggle('on', auto);
-    autoBtn.classList.toggle('off', !auto);
-    beep(auto ? 700 : 300, 0.06, 'square', 0.03);
-  });
-  soundBtn.addEventListener('click', () => {
-    soundOn = !soundOn;
-    soundBtn.classList.toggle('on', soundOn);
-    soundBtn.classList.toggle('off', !soundOn);
-    if (soundOn) beep(660, 0.08, 'square', 0.04);
-  });
-  matBtn.addEventListener('click', () => {
-    matOn = !matOn;
-    matBtn.textContent = 'MAT: ' + (matOn ? 'ON' : 'OFF');
-    matBtn.classList.toggle('on', matOn);
-    matBtn.classList.toggle('off', !matOn);
-    beep(matOn ? 660 : 330, 0.05, 'square', 0.03);
-  });
-  resetBtn.addEventListener('click', resetAll);
-  document.getElementById('styleBtn').addEventListener('click', () => {
-    location.href = 'FURRY_SLOTS.html';
-  });
-
-  function tickClock() {
-    const d = new Date();
-    clock.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-  }
-  tickClock(); setInterval(tickClock, 10000);
-
-  resetReels(false);
-  initStocks();
-  updateHud();
-  requestAnimationFrame(frame);
-
-  window.__DEV = {
-    get: () => ({
-      mode, betType, balance, bet, spins, rouletteSpins, freeSpins,
-      forcedZero, devZeroOverride, devTenthOverride, devWeights, devOutcomes,
-      devStockVolatility, devForceTrend, stockInterval: stocks.interval, stockPrice: stocks.price,
-      dealDir: stocks.deal ? stocks.deal.dir : null, dealPnl: stocks.deal ? stocks.deal.pnl : stocks.lastResult,
-      zeroChance: devZeroOverride !== null ? devZeroOverride : 0.05 + ((bet - 100) / 400) * 0.2
-    }),
-    setZero: v => { devZeroOverride = v; },
-    setTenth: v => { devTenthOverride = v; },
-    setWeights: arr => {
-      devWeights = arr.map(n => Math.min(100, Math.max(0, Number(n) || 0)));
-      resetReels(false);
-    },
-    clearWeights: () => { devWeights = null; },
-    resetValues: () => {
-      devWeights = null;
-      devOutcomes = null;
-      devZeroOverride = null;
-      devTenthOverride = 0.5;
-      devStockVolatility = 3;
-      stocks.interval = 0.9;
-      stocks.deal = null;
-      stocks.lastResult = 0;
-      devForceTrend = null;
-    },
-    setOutcomes: o => {
-      const clamp = n => Math.min(100, Math.max(0, Number(n) || 0));
-      devOutcomes = { red: clamp(o.red), black: clamp(o.black), zero: clamp(o.zero) };
-    },
-    clearOutcomes: () => { devOutcomes = null; },
-    setBalance: v => { balance = Math.max(0, Math.round(v)); updateHud(); },
-    addBalance: v => { balance += v; updateHud(); },
-    forceZero: () => { devForceNextZero = true; },
-    forceJackpot: () => { devForceNextJackpot = true; },
-    forceWin: () => { devForceNextWin = true; },
-    addFreeSpins: () => { freeSpins += 3; updateHud(); },
-    setMode: m => setMode(m),
-    setBetType: t => { betType = t; updateHud(); },
-    stockTick: () => stockTick(),
-    betUp: () => placeDeal('up'),
-    betDown: () => placeDeal('down'),
-    sell: () => { placeDeal('sell'); updateHud(); },
-    setPrice: v => {
-      stocks.price = Math.min(500, Math.max(50, Number(v) || 100));
-      stocks.history.push(stocks.price);
-      refreshDeal();
-      updateHud();
-    },
-    pump: () => { stocks.price = Math.min(500, stocks.price * 1.15); stocks.history.push(stocks.price); refreshDeal(); message = 'PUMP'; updateHud(); },
-    dump: () => { stocks.price = Math.max(50, stocks.price * 0.85); stocks.history.push(stocks.price); refreshDeal(); message = 'DUMP'; updateHud(); },
-    setStockVol: v => { devStockVolatility = Math.max(0, Number(v) || 0); },
-    setStockInterval: v => { stocks.interval = Math.max(0.1, Number(v) || 0.9); },
-    forceTrend: dir => { devForceTrend = devForceTrend === dir ? null : dir; return devForceTrend; },
-    resetStock: () => { initStocks(); updateHud(); },
-    reset: () => resetAll()
-  };
 })();
-
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  });
-}
 </script>
-
-
 </body>
 </html>

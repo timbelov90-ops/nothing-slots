@@ -2,7 +2,7 @@
   "name": "Nothing • Slots",
   "short_name": "Slots",
   "description": "Слот-виджет в стиле Nothing",
-  "start_url": "./index.html",
+  "start_url": "./nothing-slots.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

@@ -1,7 +1,8 @@
-const CACHE = 'nothing-slots-v3';
+const CACHE = 'nothing-slots-v4';
 const FILES = [
   './',
-  './index.html',
+  './nothing-slots.html',
+  './FURRY_SLOTS.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png'
